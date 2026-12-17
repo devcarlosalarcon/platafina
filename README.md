@@ -23,35 +23,46 @@ Abre http://localhost:3000. Si no configuras Supabase, la app muestra productos 
 ## Supabase (gratis)
 
 1. Crea un proyecto en https://supabase.com/dashboard
-2. Ejecuta `supabase/schema.sql` en SQL Editor
-3. Copia `Project URL` y `anon public key` a `.env.local`:
+2. Ejecuta `supabase/schema.sql` en SQL Editor (tablas, RLS y bucket `product-images`).
+3. En **Authentication → Providers → Email** habilita email/password. (Opcional: desactiva “Confirm email” si quieres entrar sin verificar correo).
+4. En **Authentication → URL Configuration** agrega:
+   - Site URL: `https://platafina.vercel.app`
+   - Redirect URL: `https://platafina.vercel.app/login/auth/callback`
+5. Copia `Project URL` y `anon public key` a `.env.local`:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-4. Agrega productos en la tabla `products` (campos: `name`, `slug`, `description`, `price`, `image_url`, `category_id`, `featured`, `is_new`, `is_active`, `stock`).
-5. Sube las fotos a Supabase Storage y pega la URL pública en `image_url`.
+   - `ADMIN_EMAIL` (tu correo; solo ese correo podrá usar el panel)
+
+## Panel de administración
+
+- URL: `/login` → entra al panel `/admin`.
+- Funciones: crear/editar/eliminar productos, subir foto (Supabase Storage), precio CLP, stock, categoría, destacado/nuevo/activo.
+- Seguridad: middleware protege `/admin`; además `ADMIN_EMAIL` restringe el acceso a tu cuenta. Las policies SQL limitan escritura a usuarios autenticados (puedes endurecerlas por email en `schema.sql`).
 
 ## Deploy gratis en Vercel
 
-1. Sube este folder a GitHub (`platafina`).
-2. En Vercel → Add New → Project → importa el repo.
-3. Framework: Next.js (detectado automáticamente).
-4. Environment variables (Settings → Environment variables):
+1. Repo GitHub: `devcarlosalarcon/platafina` (ya conectado).
+2. Environment variables en Vercel (Settings → Environment variables):
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `NEXT_PUBLIC_SITE_URL` (ej. `https://platafina.vercel.app`)
    - `NEXT_PUBLIC_WHATSAPP_NUMBER` (ej. `56912345678`)
-5. Deploy. Cada push a `main` publica automáticamente.
+   - `ADMIN_EMAIL` (tu correo admin)
+3. Cada push a `main` publica automáticamente.
 
 ## Estructura
 
 ```
 src/
   app/
-    page.tsx                 # Home
-    catalogo/page.tsx        # Catálogo con filtro por categoría y búsqueda
-    producto/[slug]/page.tsx # Ficha de producto + relacionados
-    contacto/page.tsx        # Contacto / WhatsApp
-  components/                # Header, Footer, ProductCard
-  lib/data.ts                # Acceso a Supabase + datos demo + helpers CLP/WhatsApp
-supabase/schema.sql          # Tablas y policies públicas de solo lectura
+    page.tsx                       # Home
+    catalogo/page.tsx              # Catálogo con filtro por categoría y búsqueda
+    producto/[slug]/page.tsx       # Ficha de producto + relacionados
+    contacto/page.tsx              # Contacto / WhatsApp
+    login/                         # Acceso admin (email/contraseña)
+    admin/                         # Panel: resumen + CRUD productos + upload fotos
+  components/                      # Header, Footer, ProductCard
+  lib/data.ts                      # Lectura catálogo (Supabase + demo) + helpers CLP/WhatsApp
+  lib/supabase/                    # Clientes Supabase (browser/server/middleware)
+supabase/schema.sql                # Tablas, RLS, bucket y policies de storage
 ```
