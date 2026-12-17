@@ -75,3 +75,7 @@ create policy "admin_update_product_images" on storage.objects
 drop policy if exists "admin_delete_product_images" on storage.objects;
 create policy "admin_delete_product_images" on storage.objects
   for delete to authenticated using (bucket_id = 'product-images');
+
+-- Permisos para rol anon (lectura pública)
+grant select on public.catalog_products to anon;
+grant select on public.catalog_categories to anon;
