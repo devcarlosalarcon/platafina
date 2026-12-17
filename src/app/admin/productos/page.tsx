@@ -7,7 +7,7 @@ export default async function AdminProductos({ searchParams }: { searchParams: P
   const params = await searchParams;
   const supabase = await createClient();
   const { data: products, error } = await supabase
-    .from("products")
+    .from("catalog_products")
     .select("id, name, slug, price, stock, is_active, featured, is_new, image_url, category:categories(name)")
     .order("created_at", { ascending: false });
 

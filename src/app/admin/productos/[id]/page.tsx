@@ -8,8 +8,8 @@ export default async function EditarProducto({ params, searchParams }: { params:
   const sp = await searchParams;
   const supabase = await createClient();
   const [{ data: product }, { data: categories }] = await Promise.all([
-    supabase.from("products").select("*").eq("id", id).single(),
-    supabase.from("categories").select("id, name, slug, description").order("name"),
+    supabase.from("catalog_products").select("*").eq("id", id).single(),
+    supabase.from("catalog_categories").select("id, name, slug, description").order("name"),
   ]);
   if (!product) notFound();
 

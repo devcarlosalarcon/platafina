@@ -93,7 +93,7 @@ const demoProducts: Product[] = [
 
 export async function getCategories(): Promise<Category[]> {
   if (!supabase) return demoCategories;
-  const { data, error } = await supabase.from("categories").select("id, name, slug, description").order("name");
+  const { data, error } = await supabase.from("catalog_categories").select("id, name, slug, description").order("name");
   if (error || !data?.length) return demoCategories;
   return data as Category[];
 }
@@ -107,13 +107,13 @@ export async function getProducts(options: { category?: string; featured?: boole
   }
 
   let query = supabase
-    .from("products")
+    .from("catalog_products")
     .select("id, name, slug, description, short_description, price, compare_at_price, material, image_url, featured, is_new, stock, created_at, category:categories(id, name, slug, description)")
     .eq("is_active", true)
     .order("created_at", { ascending: false });
 
   if (options.category) {
-    const { data: cat } = await supabase.from("categories").select("id").eq("slug", options.category).single();
+    const { data: cat } = await supabase.from("catalog_categories").select("id").eq("slug", options.category).single();
     if (cat) query = query.eq("category_id", cat.id);
     else return [];
   }
@@ -128,7 +128,7 @@ export async function getProducts(options: { category?: string; featured?: boole
 export async function getProductBySlug(slug: string): Promise<Product | null> {
   if (!supabase) return demoProducts.find((p) => p.slug === slug) ?? null;
   const { data, error } = await supabase
-    .from("products")
+    .from("catalog_products")
     .select("id, name, slug, description, short_description, price, compare_at_price, material, image_url, featured, is_new, stock, created_at, category:categories(id, name, slug, description)")
     .eq("slug", slug)
     .eq("is_active", true)

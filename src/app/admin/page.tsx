@@ -4,9 +4,9 @@ import { createClient } from "@/lib/supabase/server";
 export default async function AdminHome() {
   const supabase = await createClient();
   const [{ count: total }, { count: activos }, { count: categorias }] = await Promise.all([
-    supabase.from("products").select("*", { count: "exact", head: true }),
-    supabase.from("products").select("*", { count: "exact", head: true }).eq("is_active", true),
-    supabase.from("categories").select("*", { count: "exact", head: true }),
+    supabase.from("catalog_products").select("*", { count: "exact", head: true }),
+    supabase.from("catalog_products").select("*", { count: "exact", head: true }).eq("is_active", true),
+    supabase.from("catalog_categories").select("*", { count: "exact", head: true }),
   ]);
 
   return (

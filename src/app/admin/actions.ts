@@ -58,8 +58,8 @@ export async function saveProduct(formData: FormData) {
   };
 
   const { error } = id
-    ? await supabase.from("products").update(payload).eq("id", id)
-    : await supabase.from("products").insert(payload);
+    ? await supabase.from("catalog_products").update(payload).eq("id", id)
+    : await supabase.from("catalog_products").insert(payload);
 
   if (error) {
     redirect(`/admin/productos${id ? "/" + id : "/nuevo"}?error=${encodeURIComponent(error.message)}`);
@@ -75,7 +75,7 @@ export async function saveProduct(formData: FormData) {
 export async function deleteProduct(formData: FormData) {
   const supabase = await createClient();
   const id = String(formData.get("id") || "");
-  const { error } = await supabase.from("products").delete().eq("id", id);
+  const { error } = await supabase.from("catalog_products").delete().eq("id", id);
   if (error) redirect(`/admin/productos?error=${encodeURIComponent(error.message)}`);
   revalidatePath("/");
   revalidatePath("/catalogo");
