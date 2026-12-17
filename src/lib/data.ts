@@ -108,7 +108,7 @@ export async function getProducts(options: { category?: string; featured?: boole
 
   let query = supabase
     .from("catalog_products")
-    .select("id, name, slug, description, short_description, price, compare_at_price, material, image_url, featured, is_new, stock, created_at, category:categories(id, name, slug, description)")
+    .select("id, name, slug, description, short_description, price, compare_at_price, material, image_url, featured, is_new, stock, created_at, category:catalog_categories(id, name, slug, description)")
     .eq("is_active", true)
     .order("created_at", { ascending: false });
 
@@ -129,7 +129,7 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
   if (!supabase) return demoProducts.find((p) => p.slug === slug) ?? null;
   const { data, error } = await supabase
     .from("catalog_products")
-    .select("id, name, slug, description, short_description, price, compare_at_price, material, image_url, featured, is_new, stock, created_at, category:categories(id, name, slug, description)")
+    .select("id, name, slug, description, short_description, price, compare_at_price, material, image_url, featured, is_new, stock, created_at, category:catalog_categories(id, name, slug, description)")
     .eq("slug", slug)
     .eq("is_active", true)
     .single();
