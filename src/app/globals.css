@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f8fafc;
+  --bg: #f0f9ff;
   --surface: #ffffff;
-  --surface-soft: #f1f5f9;
-  --ink: #0f172a;
-  --muted: #64748b;
-  --line: #e2e8f0;
-  --accent: #475569;
-  --accent-strong: #1e293b;
-  --accent-soft: #e2e8f0;
-  --success: #16a34a;
-  --danger: #ef4444;
+  --surface-soft: #e0f2fe;
+  --ink: #0c1b2a;
+  --muted: #4a6b8a;
+  --line: #bae6fd;
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-soft: #bae6fd;
+  --accent-glow: #7dd3fc;
+  --success: #059669;
+  --danger: #dc2626;
   --radius: 14px;
 }
 
@@ -36,7 +37,7 @@ a { color: inherit; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 2px rgba(2, 132, 199, 0.06);
 }
 
 .btn {
@@ -55,9 +56,9 @@ a { color: inherit; }
 }
 .btn:hover { transform: translateY(-1px); }
 .btn-primary { background: var(--accent-strong); color: #fff; }
-.btn-primary:hover { background: #0f172a; }
+.btn-primary:hover { background: #075985; }
 .btn-outline { border-color: var(--line); background: var(--surface); color: var(--ink); }
-.btn-outline:hover { border-color: var(--accent); }
+.btn-outline:hover { border-color: var(--accent); background: var(--surface-soft); }
 .btn-sm { padding: .45rem .75rem; font-size: .85rem; }
 
 .input {
@@ -69,7 +70,7 @@ a { color: inherit; }
   color: var(--ink);
   outline: none;
 }
-.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
 
 .badge {
   display: inline-flex;
@@ -87,3 +88,14 @@ a { color: inherit; }
 .muted { color: var(--muted); }
 
 .product-img { width: 100%; aspect-ratio: 1/1; object-fit: cover; background: var(--surface-soft); }
+
+/* Header announcement bar */
+.header-announcement {
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+  color: white;
+}
+
+/* Subtle gradient backgrounds for hero sections */
+.hero-gradient {
+  background: linear-gradient(135deg, var(--bg) 0%, var(--surface-soft) 100%);
+}
