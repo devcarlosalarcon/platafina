@@ -10,10 +10,15 @@ export default function Header() {
       </div>
 
       <div className="container flex h-16 items-center justify-between gap-6">
-        {/* Logo - tipografía display elegante */}
-        <Link href="/" className="flex items-center gap-2 font-medium tracking-tight" aria-label="Platafina inicio">
-          <span className="text-2xl text-[var(--accent)]" aria-hidden="true">✦</span>
-          <span className="text-xl" style={{ fontFamily: 'var(--font-display)' }}>Platafina</span>
+        {/* Logo - imagen del Instagram @joyas.sqp */}
+        <Link href="/" className="flex items-center gap-2" aria-label="Platafina inicio">
+          <img
+            src="/logo-joyas-sqp.jpg"
+            alt=""
+            className="h-10 w-10 rounded-full object-cover"
+            aria-hidden="true"
+          />
+          <span className="text-xl font-medium tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>Platafina</span>
         </Link>
 
         {/* Navegación desktop */}
